@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Your Fortune{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="card p-4 shadow-sm border-0" style="background-color: #f8f9fa;">
+        <h1 class="display-4">Fortune Teller</h1>
+        <hr>
+        <p class="lead">
+            Hello <strong>{{ name }}</strong>, 
+            your aura is <span style="color: {{ color }}; font-weight: bold;">{{ color }}</span>, 
+            and your lucky number is <strong>{{ luckyNumber }}</strong>!
+        </p>
+    </div>
+</div>
+{% endblock %}
