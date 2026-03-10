@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+	<h2>User Profiles (Adults Only)</h2>
+
+	<div class="user-list">
+		{% for user in users %}
+			{% if user.age > 18 %}
+				{{ include('user/_user_card.html.twig', { 'user': user }) }}
+			{% endif %}
+		{% endfor %}
+	</div>
+{% endblock %}
