@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Event Dashboard
+{% endblock %}
+
+{% block body %}
+	<h1>Community Events Dashboard</h1>
+	<table border="1" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+		<thead>
+			<tr style="background-color: #f2f2f2;">
+				<th>Name</th>
+				<th>Type</th>
+				<th>Priority</th>
+				<th>Event Date</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for event in events %}
+				<tr>
+					<td>{{ event.eventName }}</td>
+					<td>{{ event.eventType }}</td>
+					<td>{{ event.eventPriority }}</td>
+					<td>{{ event.eventDate|date('Y-m-d H:i') }}</td>
+					<td>
+						<a href="{{ path('event_details', {id: event.id}) }}">Details</a>
+						|
+						<a href="{{ path('event_edit', {id: event.id}) }}">Edit</a>
+						|
+						<a href="{{ path('event_delete', {id: event.id}) }}" onclick="return confirm('Are you sure?')">Delete</a>
+					</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+{% endblock %}

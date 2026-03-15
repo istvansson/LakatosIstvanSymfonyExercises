@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Event
+{% endblock %}
+
+{% block body %}
+	<h1>Edit Event:
+		{{ eventForm.vars.value.eventName }}</h1>
+
+	{{ form_start(eventForm, {'attr': {'enctype': 'multipart/form-data'}}) }}
+	{{ form_widget(eventForm) }}
+	<button type="submit" style="background-color: blue; color: white; padding: 10px; border: none; cursor: pointer;">Update Event</button>
+	{{ form_end(eventForm) }}
+
+	<p>
+		<a href="{{ path('event_dashboard') }}">Cancel</a>
+	</p>
+{% endblock %}

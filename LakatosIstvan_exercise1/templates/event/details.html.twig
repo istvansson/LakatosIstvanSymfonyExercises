@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Event Details
+{% endblock %}
+
+{% block body %}
+	<div class="container" style="margin-top: 20px; font-family: sans-serif;">
+		<h1>{{ event.eventName }}</h1>
+		<hr>
+
+		<div style="display: flex; gap: 30px; align-items: flex-start;">
+			<div class="image-section">
+				{% if event.pictureUrl %}
+					<img src="{{ asset('pictures/' ~ event.pictureUrl) }}" alt="Event Image" style="max-width: 400px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+				{% else %}
+					<div style="width: 300px; height: 200px; background: #eee; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+						<p style="color: #888;">No image attached</p>
+					</div>
+				{% endif %}
+			</div>
+
+			<div class="info-section">
+				<p>
+					<strong>Status:</strong>
+					<span style="padding: 5px 10px; border-radius: 4px; background: {{ event.fkStatus.name == 'Done' ? '#d4edda' : '#f8d7da' }}; color: {{ event.fkStatus.name == 'Done' ? '#155724' : '#721c24' }};">
+						{{ event.fkStatus.name }}
+					</span>
+				</p>
+				<p>
+					<strong>Type:</strong>
+					{{ event.type }}</p>
+				<p>
+					<strong>Priority:</strong>
+					{{ event.priority }}</p>
+				<p>
+					<strong>Date of Event:</strong>
+					{{ event.date|date('Y-m-d H:i') }}</p>
+				<p>
+					<strong>Description:</strong>
+				</p>
+				<p style="font-style: italic; background: #f9f9f9; padding: 15px; border-left: 5px solid #ccc;">
+					{{ event.description }}
+				</p>
+				<p>
+					<small>Submitted on:
+						{{ event.submissionDate|date('Y-m-d H:i') }}</small>
+				</p>
+			</div>
+		</div>
+
+		<div style="margin-top: 30px;">
+			<a href="{{ path('event_dashboard') }}" style="text-decoration: none; color: #007bff;">&larr; Back to Dashboard</a>
+		</div>
+	</div>
+{% endblock %}

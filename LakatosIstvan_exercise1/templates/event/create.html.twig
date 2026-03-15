@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add New Event
+{% endblock %}
+
+{% block body %}
+	<h1>Add New Community Event</h1>
+
+	{{ form_start(eventForm, {'attr': {'enctype': 'multipart/form-data'}}) }}
+	{{ form_widget(eventForm) }}
+	<button type="submit" style="background-color: green; color: white; padding: 10px; border: none; cursor: pointer;">Save Event</button>
+	{{ form_end(eventForm) }}
+
+	<p>
+		<a href="{{ path('event_dashboard') }}">Back to Dashboard</a>
+	</p>
+{% endblock %}
